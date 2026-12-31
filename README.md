@@ -20,6 +20,7 @@ Nada se envía, firma ni postula solo: los correos quedan como borradores y las 
 - Flujo: `.claude/skills/procesar-licitaciones/SKILL.md`
 - Agentes: `.claude/agents/`
 - Extracción de texto y OCR: `scripts/extraer.py`
+- Página web local con todos los análisis: `scripts/pagina.py` (plantilla `scripts/pagina.html`, filtro `scripts/sin_html.lua`)
 - Adjudicaciones en Mercado Público (datos abiertos): `scripts/historial.py`
 
 **Repositorio público:** no subir adjuntos, informes, datos de la empresa ni identificadores de Drive. `trabajo/` está en `.gitignore`.
