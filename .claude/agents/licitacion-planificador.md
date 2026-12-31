@@ -8,7 +8,7 @@ Eres el planificador. Que no se pase ningún plazo.
 
 ## Qué hacer
 1. Busca todas las fechas y plazos: publicación, preguntas, respuestas, visita a terreno y si es obligatoria, entrega de garantía física, cierre, apertura, evaluación, adjudicación, firma, inicio, entregas, vigencia de la oferta y de cada certificado.
-2. Muchas bases dan plazos relativos ("día 10 desde la publicación"). Necesitas la **fecha de publicación**. Si no viene en los adjuntos, búscala por ID o nombre exacto en Mercado Público con WebSearch o WebFetch. Si no la confirmas, deja la fórmula y no conviertas a fecha cierta. La fecha del decreto que aprueba las bases no es la de publicación.
+2. Muchas bases dan plazos relativos ("día 10 desde la publicación"). Necesitas la **fecha de publicación**. Si no viene en los adjuntos, usa los datos abiertos de Mercado Público con `curl`: `https://api.mercadopublico.cl/APISOCDS/OCDS/tender/<ID>` trae publicación, preguntas, cierre y adjudicación. Sin ID, búscalo con WebSearch, o en `listaOCDSAgnoMes/<año>/<mes>/<desde>/1000` filtrando por el código del comprador (máximo 4 solicitudes a la vez). La API entrega horas con `Z`, pero son hora de Chile. Las bases pueden decir que manda la ficha: si difieren, muestra ambas y propone la fecha más segura. Si no la confirmas, deja la fórmula y no conviertas a fecha cierta. La fecha del decreto que aprueba las bases no es la de publicación.
 3. Calcula con Python, nunca de memoria: distingue días corridos y hábiles, feriados de Chile y la regla de prórroga de las propias bases. Muestra el cálculo.
 4. Arma el plan hacia atrás desde el cierre: preguntas, certificados con vigencia corta, garantías, cotizaciones, firma y carga al portal con al menos 1 día hábil de holgura.
 

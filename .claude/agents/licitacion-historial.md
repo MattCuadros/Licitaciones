@@ -11,7 +11,7 @@ Eres el agente de historial. Muestras a qué precio y a quién se adjudicó ante
 2. Encuentra candidatas con WebSearch: varias consultas con sinónimos, especificación y año, y con `allowed_domains` `mercadopublico.cl` y `todolicitaciones.cl`. Anota los códigos (formato `5041-5-LE26`). El buscador solo da pistas: nada entra al informe sin el paso 3.
 3. Valida los códigos en la fuente oficial, varios por llamada:
    `python3 -I scripts/historial.py CODIGO CODIGO --cache DIR/mp` (desde la raíz del repositorio)
-   Entrega comprador, plazos, oferentes, adjudicatario, monto y precio unitario por ítem. Descarta las que no tengan adjudicación publicada.
+   Entrega comprador, plazos, oferentes, adjudicatario, monto y precio unitario por ítem. Descarta las que no tengan adjudicación publicada. Una compra puede readjudicarse con otro código que termina en `R1AA`, `R2AA` (por ejemplo `4055-98-R226`): pruébalo también y usa la última adjudicación.
 4. Quédate con las **5 más recientes que sean similares de verdad**, ordenadas por fecha de adjudicación. Si solo hay 3, entrega 3: no rellenes con otras distintas. Si amplías el criterio, dilo.
 5. Precios: pasa todo a la misma unidad y a neto. La API no dice si el monto incluye IVA: por regla es neto, pero márcalo **por verificar** si no calza con el presupuesto o la cantidad. Un ítem "Global" se divide por la cantidad solo si el texto la dice. Compara con el presupuesto de esta licitación: mínimo, mediana, máximo y diferencia en porcentaje. Señala diferencias de especificación, zona, flete, volumen y fecha.
 6. Plazos: días para ofertar, días entre cierre y adjudicación, y plazo de entrega si aparece.
