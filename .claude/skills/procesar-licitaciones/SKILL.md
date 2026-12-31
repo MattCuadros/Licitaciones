@@ -47,8 +47,8 @@ Comprueba en cada paso que existan los archivos de entrega. Si falta alguno, pid
 Antes de publicar, contrasta con las bases el cierre, el presupuesto, las causales de inadmisibilidad y las garantías. Corrige las contradicciones entre informes.
 
 ## 4. Entregar
-1. **Drive:** sube `DIR/salida/expediente/` a la carpeta reservada con la misma estructura, sin convertir a formatos de Google (`disableConversionToGoogleType`). Para archivos binarios usa la referencia `sha256:<hash>:<ruta absoluta>` en `base64Content`. Lista el resultado y comprueba que estén todos.
-2. **Correos:** por cada entrada de `correos.json` crea un borrador en `GMAIL`, sin destinatario si `para` está vacío. En un reintento o una actualización revisa antes los borradores existentes para no duplicar. Si `GMAIL` no está disponible, los correos quedan solo en `06 Cotizaciones`; dilo en el reporte.
+1. **Drive:** sube `DIR/salida/expediente/` a la carpeta reservada con la misma estructura, sin convertir a formatos de Google (`disableConversionToGoogleType`). Para archivos binarios usa la referencia `sha256:<hash>:<ruta absoluta>` en `base64Content`. Copia antes los archivos a `trabajo/up/` con nombres simples (`11.docx`) y usa esas rutas: los nombres con tildes y `°` pueden fallar; el título en Drive es el original. Comprueba que estén todos y que `fileSize` coincida.
+2. **Correos:** por cada entrada de `correos.json` con `para` crea un borrador en `GMAIL`. Las que no tienen `para` quedan solo en `06 Cotizaciones`, con su canal de contacto; dilo en el reporte. En un reintento o una actualización revisa antes los borradores existentes para no duplicar. Si `GMAIL` no está disponible, los correos quedan solo en `06 Cotizaciones`; dilo en el reporte.
 3. **Ciudad de agentes:** ver abajo.
 4. Cuando todo esté arriba, cambia `estado` a `listo`. Si algo quedó a medias, `error`.
 
